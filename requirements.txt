@@ -1,0 +1,7 @@
+# Core HTTP supervisor uses Python standard library only.
+# Inference worker runs inside a ComfyUI Python environment with CUDA PyTorch:
+torch>=2.3.0
+numpy>=1.25.0
+Pillow>=10.1.0
+safetensors>=0.4.2
+comfy-kitchen>=0.2.44

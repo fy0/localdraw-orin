@@ -1,0 +1,12 @@
+{
+  "host": "0.0.0.0",
+  "port": 18257,
+  "comfy_dir": "/opt/ComfyUI",
+  "models_dir": "/opt/sd-models",
+  "moss_dir": "/opt/sd-models/moss-image",
+  "adapter_dir": "/opt/sd-models/moss_encoder_adapters",
+  "vae_mode": "auto",
+  "min_free_gib": 2.2,
+  "api_key": "",
+  "allow_ips": ""
+}

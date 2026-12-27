@@ -1,0 +1,13 @@
+LocalDraw Orin
+Copyright 2026 LocalDraw Contributors
+
+This product includes software adapted from third-party open-source projects:
+
+1. MOSS Mini Encoder Projection Adapter (core/moss_adapter.py)
+   Adapted from moss-image-mini-encoder
+   https://github.com/1cyberlangke1/moss-image-mini-encoder
+   Licensed under the Apache License, Version 2.0.
+
+2. Model definitions, tokenizers, samplers, and ConvRot eager reference
+   invoked at runtime from user-provided ComfyUI and comfy-kitchen installations,
+   subject to their respective licenses.
