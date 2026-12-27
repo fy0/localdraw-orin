@@ -1,0 +1,28 @@
+[Unit]
+Description=LocalDraw Orin Image Generation Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/localdraw-orin
+Environment=CUDA_MODULE_LOADING=LAZY
+Environment=HF_HUB_OFFLINE=1
+Environment=OMP_NUM_THREADS=4
+Environment=LOCALDRAW_HOST=0.0.0.0
+Environment=LOCALDRAW_PORT=18257
+Environment=LOCALDRAW_VAE_MODE=auto
+Environment=LOCALDRAW_MIN_FREE_GIB=2.2
+# Optional: override ComfyUI and model paths or use config.json
+# Environment=LOCALDRAW_COMFY_DIR=/opt/ComfyUI
+# Environment=LOCALDRAW_MODELS_DIR=/opt/sd-models
+# Optional: protect LAN access with a shared key or IP allowlist
+# Environment=LOCALDRAW_API_KEY=replace-with-random-secret
+# Environment=LOCALDRAW_ALLOW_IPS=192.168.1.100
+ExecStart=/opt/ComfyUI/venv/bin/python -Bu /opt/localdraw-orin/core/server.py
+Restart=on-failure
+RestartSec=3
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target
