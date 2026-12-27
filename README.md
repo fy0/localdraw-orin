@@ -4,6 +4,20 @@
 
 面向 **Jetson Orin / Linux 边缘板端（SM87）** 与 **本机 NVIDIA GPU** 的轻量无头图像生成核心服务，内置零编译依赖的离线绘图页面。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ui-dark.png">
+  <img alt="LocalDraw Orin 轻量画室界面预览" src="docs/ui-light.png" width="100%">
+</picture>
+
+<details>
+<summary>查看浅色 / 深色双主题截图</summary>
+
+| 浅色模式 | 深色模式 |
+|---|---|
+| ![浅色模式](docs/ui-light.png) | ![深色模式](docs/ui-dark.png) |
+
+</details>
+
 仅聚焦 **MOSS SFT** 与 **Anima** 两套主流开源文生图模型，提供独立受控推理子进程、SM87/SM89 自定义 INT8 ConvRot CUDA 算子、Spectrum28 隐藏态预测、按内存自适应分块 VAE 解码与简洁的 HTTP API。
 
 ## 特性概览
