@@ -207,7 +207,7 @@ class LocalDrawServiceTest(unittest.TestCase):
         self.assertEqual(self.req('GET', '/health', headers={'X-LocalDraw-Key': 'secret-board-token'})[0], 200)
         self.assertEqual(self.req('POST', '/free', {}, {'Authorization': 'Bearer secret-board-token'})[0], 200)
 
-    def test_tcx_kernel_sources_integrity(self):
+    def test_tcx_kernel_sources_and_prebuilt_cubins(self):
         from tcx import build87, build_x
 
         for arch, key in ((87, 'quant'), (87, 'ref'), (87, 'prevbw'), (87, 'aw'), (89, 'quant'), (89, 'aw')):
@@ -219,6 +219,24 @@ class LocalDrawServiceTest(unittest.TestCase):
         self.assertIn('PAIR(256,2,2)', src_rot)
         src_bpw, _ = build87.source('bpw', 2048)
         self.assertIn('void fused(', src_bpw)
+
+        # Precompiled SM87 & SM89 CUBINs must load directly without NVRTC
+        for key, k in (('rotate', 0), ('bpw', 2048), ('ref', 0), ('ref8', 0), ('aw', 3072)):
+            raw = build87.load_prebuilt(key, k)
+            self.assertIsNotNone(raw, f'missing prebuilt tc87 cubin: {key} k={k}')
+            self.assertTrue(raw.startswith(b'\x7fELF'))
+
+        for arch, key, k, dt in (
+            (87, 'quant', 0, 'fp'),
+            (87, 'ref', 0, 'fp'),
+            (87, 'aw', 3072, 'fp'),
+            (89, 'quant', 0, 'fp'),
+            (89, 'aw', 3072, 'bf'),
+            (89, 'aw', 2048, 'fp'),
+        ):
+            raw = build_x.load_prebuilt(arch, key, k, dt)
+            self.assertIsNotNone(raw, f'missing prebuilt tcx cubin: sm{arch} {key} {dt} {k}')
+            self.assertTrue(raw.startswith(b'\x7fELF'))
 
 
 if __name__ == '__main__':

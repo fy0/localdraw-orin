@@ -1,6 +1,7 @@
 """Compile SM87 cubins with NVRTC only. No torch, driver or GPU needed."""
 import ctypes as C
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -8,6 +9,7 @@ from functools import lru_cache
 from .configs import SPECS
 
 ROOT = Path(__file__).resolve().parent
+CUBIN_DIR = ROOT / 'cubins'
 P = C.c_void_p
 
 
@@ -49,6 +51,40 @@ def source(key, k=0):
             raise ValueError(f'invalid FIX_K={k}')
         options += SPECS[key].options(k, ref=using_ref)
     return src, options
+
+
+def _source_digest(src, opts):
+    h = hashlib.sha256()
+    h.update(src.replace('\r\n', '\n').encode('utf-8'))
+    h.update(b'\0')
+    h.update(json.dumps(list(opts)).encode('utf-8'))
+    return h.hexdigest()
+
+
+def load_prebuilt(key, k=0):
+    """Load precompiled SM87 CUBIN directly without NVRTC when hashes match."""
+    if os.getenv('LOCALDRAW_TCX_JIT') == '1':
+        return None
+    manifest_path = CUBIN_DIR / 'manifest.json'
+    if not manifest_path.is_file():
+        return None
+    key, k = source_id(key, k)
+    tag = f'{key}_k{k}' if k else key
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        entry = manifest.get('tc87', {}).get(tag)
+        if not entry:
+            return None
+        src, opts = source(key, k)
+        if entry.get('source_sha256') != _source_digest(src, opts):
+            return None
+        cubin_path = CUBIN_DIR / entry['file']
+        raw = cubin_path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != entry.get('cubin_sha256'):
+            return None
+        return raw
+    except (OSError, ValueError, KeyError):
+        return None
 
 
 def compile_one(key, k=0, verbose=False):

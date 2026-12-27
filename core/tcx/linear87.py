@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 import re
 import torch
-from .build87 import compile_one, source_id
+from .build87 import compile_one, load_prebuilt, source_id
 from .configs import SPECS, baseline_id, unrolls
 
 P = C.c_void_p
@@ -20,7 +20,9 @@ def _ok(cu, status):
 @lru_cache(None)
 def _module(device, key, k):
     cu = C.CDLL('libcuda.so.1')
-    cubin, _ = compile_one(key, k)
+    cubin = load_prebuilt(key, k)
+    if cubin is None:
+        cubin, _ = compile_one(key, k)
     handle = P()
     _ok(cu, cu.cuModuleLoadData(C.byref(handle), cubin))
     return cu, handle

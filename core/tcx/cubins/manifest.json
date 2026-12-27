@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "nvrtc": [
+    11,
+    8
+  ],
+  "tc87": {
+    "rotate": {
+      "file": "tc87_rotate.cubin",
+      "key": "rotate",
+      "k": 0,
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17"
+      ],
+      "source_sha256": "d1e92ddae7b2c93c055ac4d1f0d3e8bf95f6778114f63deca7751e5fb4eb9e9e",
+      "cubin_sha256": "60031831aa26eebd1712df438658db9efba611827ff5b1cb1bfe01ba6e3e62da",
+      "bytes": 239528,
+      "entries": 21,
+      "spills": 0
+    },
+    "bpw_k2048": {
+      "file": "tc87_bpw_k2048.cubin",
+      "key": "bpw",
+      "k": 2048,
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=32",
+        "-DRM=2",
+        "-DRN=4",
+        "-DSTAGES=3",
+        "-DGROUP_M=8",
+        "-DPACK_B=1",
+        "-DWB=1",
+        "-DFIX_K=2048"
+      ],
+      "source_sha256": "305c85448b5132d2ec9708f73f7352a96dce5d98c1c3b664316352d5b5a89279",
+      "cubin_sha256": "8afe159af53aa03756854f646ba21b524d06ecf3996c2780bba955d9a0966195",
+      "bytes": 16208,
+      "entries": 1,
+      "spills": 0
+    },
+    "ref": {
+      "file": "tc87_ref.cubin",
+      "key": "ref",
+      "k": 0,
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8"
+      ],
+      "source_sha256": "c4865bfedb5d01c8ae4875982e2dcd28d4fbcf2f2b40b34cce1325bf80ec4629",
+      "cubin_sha256": "5c125f80a42201ed49929f2512674566792566799912118d2475e8752ff9a8c9",
+      "bytes": 23472,
+      "entries": 1,
+      "spills": 0
+    },
+    "ref8": {
+      "file": "tc87_ref8.cubin",
+      "key": "ref8",
+      "k": 0,
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=32",
+        "-DRM=2",
+        "-DRN=4",
+        "-DSTAGES=3",
+        "-DGROUP_M=8"
+      ],
+      "source_sha256": "3b02ec950ea6c26b56534a955363e1e617aa88c83410bdffb18fb3bfdaa6f0f6",
+      "cubin_sha256": "e5ceb4719a8e4164fba04f50f06d933b2915477f9243b6b40b4626e65b65485a",
+      "bytes": 15280,
+      "entries": 1,
+      "spills": 0
+    },
+    "aw_k3072": {
+      "file": "tc87_aw_k3072.cubin",
+      "key": "aw",
+      "k": 3072,
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8",
+        "-DPACK_B=0",
+        "-DWB=1",
+        "-DFIX_K=3072"
+      ],
+      "source_sha256": "e8bdb40081397716ce0abe810de4e014ad14b6f64ffdc2262fa8894b0b18bc7c",
+      "cubin_sha256": "6f55abc5ba7cc8468401053694eeb81dcdacb02feb8cd8d001bf4c50d35f41be",
+      "bytes": 25040,
+      "entries": 1,
+      "spills": 0
+    }
+  },
+  "tcx": {
+    "sm87_quant_fp_0": {
+      "file": "sm87_quant_fp_0.cubin",
+      "arch": 87,
+      "key": "quant",
+      "k": 0,
+      "dtype": "fp",
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17"
+      ],
+      "source_sha256": "d1e92ddae7b2c93c055ac4d1f0d3e8bf95f6778114f63deca7751e5fb4eb9e9e",
+      "cubin_sha256": "60031831aa26eebd1712df438658db9efba611827ff5b1cb1bfe01ba6e3e62da",
+      "bytes": 239528,
+      "entries": 21,
+      "spills": 0
+    },
+    "sm87_ref_fp_0": {
+      "file": "sm87_ref_fp_0.cubin",
+      "arch": 87,
+      "key": "ref",
+      "k": 0,
+      "dtype": "fp",
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8"
+      ],
+      "source_sha256": "c4865bfedb5d01c8ae4875982e2dcd28d4fbcf2f2b40b34cce1325bf80ec4629",
+      "cubin_sha256": "5c125f80a42201ed49929f2512674566792566799912118d2475e8752ff9a8c9",
+      "bytes": 23472,
+      "entries": 1,
+      "spills": 0
+    },
+    "sm87_ref8_fp_0": {
+      "file": "sm87_ref8_fp_0.cubin",
+      "arch": 87,
+      "key": "ref8",
+      "k": 0,
+      "dtype": "fp",
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=32",
+        "-DRM=2",
+        "-DRN=4",
+        "-DSTAGES=3",
+        "-DGROUP_M=8"
+      ],
+      "source_sha256": "3b02ec950ea6c26b56534a955363e1e617aa88c83410bdffb18fb3bfdaa6f0f6",
+      "cubin_sha256": "e5ceb4719a8e4164fba04f50f06d933b2915477f9243b6b40b4626e65b65485a",
+      "bytes": 15280,
+      "entries": 1,
+      "spills": 0
+    },
+    "sm87_aw_fp_3072": {
+      "file": "sm87_aw_fp_3072.cubin",
+      "arch": 87,
+      "key": "aw",
+      "k": 3072,
+      "dtype": "fp",
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8",
+        "-DFIX_K=3072",
+        "-DWB=1",
+        "-DBF16=0"
+      ],
+      "source_sha256": "8daa2716191ed4da603073fe5509cd77a915a839c24f68a8cd48e2d0d55a005a",
+      "cubin_sha256": "795e778d8e41a42429babd11c9671a61e2b05a44e4c01a4c3516d46f14965ba6",
+      "bytes": 28224,
+      "entries": 1,
+      "spills": 0
+    },
+    "sm87_aw_fp_2048": {
+      "file": "sm87_aw_fp_2048.cubin",
+      "arch": 87,
+      "key": "aw",
+      "k": 2048,
+      "dtype": "fp",
+      "flags": [
+        "--gpu-architecture=sm_87",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8",
+        "-DFIX_K=2048",
+        "-DWB=1",
+        "-DBF16=0"
+      ],
+      "source_sha256": "e3d8d9502c98e9af546b225b3348134c2b4fa4baf2bd76e58f6b8ff979cb3689",
+      "cubin_sha256": "65fe1a70926bd1f5d2057641f7cbd2cce2c4c46df425bf742eeb164bf4fe45d6",
+      "bytes": 28096,
+      "entries": 1,
+      "spills": 0
+    },
+    "sm89_quant_fp_0": {
+      "file": "sm89_quant_fp_0.cubin",
+      "arch": 89,
+      "key": "quant",
+      "k": 0,
+      "dtype": "fp",
+      "flags": [
+        "--gpu-architecture=sm_89",
+        "--std=c++17"
+      ],
+      "source_sha256": "5060811b576bbe5f3c06901b931d786f702e7504d4c3a2e3b5521278dae6a793",
+      "cubin_sha256": "dd9a497c47715eec854568225fd2d9701d9fee560bde3e4bbff90031d21b140f",
+      "bytes": 370856,
+      "entries": 28,
+      "spills": 0
+    },
+    "sm89_a_bf_3072": {
+      "file": "sm89_a_bf_3072.cubin",
+      "arch": 89,
+      "key": "a",
+      "k": 3072,
+      "dtype": "bf",
+      "flags": [
+        "--gpu-architecture=sm_89",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8",
+        "-DFIX_K=3072",
+        "-DWB=0",
+        "-DBF16=1"
+      ],
+      "source_sha256": "a6e3de547a0c8734b0871687138dda239d2792ee1e6fde75773329d67e86b32f",
+      "cubin_sha256": "4420e477f028308f9520769eb7eb9620c0d5cac8568a9ef8bba880c3e9a188e5",
+      "bytes": 33600,
+      "entries": 1,
+      "spills": 0
+    },
+    "sm89_aw_bf_3072": {
+      "file": "sm89_aw_bf_3072.cubin",
+      "arch": 89,
+      "key": "aw",
+      "k": 3072,
+      "dtype": "bf",
+      "flags": [
+        "--gpu-architecture=sm_89",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8",
+        "-DFIX_K=3072",
+        "-DWB=1",
+        "-DBF16=1"
+      ],
+      "source_sha256": "e0033c779bea14ae937a2ff672cd9315de8b7224c6f61bfcb03eab12d86aac3b",
+      "cubin_sha256": "f571ec9a243e23ed180f7707e0afcec926ee8fc6dc3ee0a2dac0dab40d2e8ee8",
+      "bytes": 33856,
+      "entries": 1,
+      "spills": 0
+    },
+    "sm89_ar_bf_3072": {
+      "file": "sm89_ar_bf_3072.cubin",
+      "arch": 89,
+      "key": "ar",
+      "k": 3072,
+      "dtype": "bf",
+      "flags": [
+        "--gpu-architecture=sm_89",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8",
+        "-DFIX_K=3072",
+        "-DWB=2",
+        "-DBF16=1"
+      ],
+      "source_sha256": "f1a55497bad01395320ab819089a0adfa42810735c55b48732366c2577964d21",
+      "cubin_sha256": "3a6ceb9112114550551fb635f6f803981c13b78b1bbf69a1dec2dc6a7315e802",
+      "bytes": 44864,
+      "entries": 1,
+      "spills": 0
+    },
+    "sm89_aw_fp_2048": {
+      "file": "sm89_aw_fp_2048.cubin",
+      "arch": 89,
+      "key": "aw",
+      "k": 2048,
+      "dtype": "fp",
+      "flags": [
+        "--gpu-architecture=sm_89",
+        "--std=c++17",
+        "-DTM=64",
+        "-DTN=64",
+        "-DRM=2",
+        "-DRN=2",
+        "-DSTAGES=3",
+        "-DGROUP_M=8",
+        "-DFIX_K=2048",
+        "-DWB=1",
+        "-DBF16=0"
+      ],
+      "source_sha256": "27006028699b48846343f901a38d12a5862a83fcf17798ba0cf88c0afbe9a1bd",
+      "cubin_sha256": "badd10f065fb6cafa91015890391757d0e3e82bc06709be05e786a3f1cd86b49",
+      "bytes": 27840,
+      "entries": 1,
+      "spills": 0
+    }
+  }
+}

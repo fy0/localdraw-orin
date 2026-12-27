@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import threading
 import torch
-from .build_x import compile_one, digest, runtime
+from .build_x import compile_one, digest, load_prebuilt, runtime
 from .targets import CASES, MOSS_CASES, TABLE, check_case, family, partitions, precision
 
 P = c.c_void_p
@@ -51,7 +51,9 @@ def _ok(cu, rc):
 @lru_cache(None)
 def _module(arch, index, key, k, dt):
     cu = c.WinDLL('nvcuda.dll') if os.name == 'nt' else c.CDLL('libcuda.so.1')
-    binary, _ = compile_one(arch, key, k, dt)
+    binary = load_prebuilt(arch, key, k, dt)
+    if binary is None:
+        binary, _ = compile_one(arch, key, k, dt)
     module = P()
     _ok(cu, cu.cuModuleLoadData(c.byref(module), binary))
     return cu, module

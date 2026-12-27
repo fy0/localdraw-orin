@@ -25,7 +25,7 @@
 - **零额外 Web 依赖的监督主进程**：`core/server.py` 仅使用 Python 标准库，启动时不导入 PyTorch/CUDA；收到首次 `/generate` 请求才拉起独立 CUDA 推理子进程，并支持一键释放（`/free`）与即时中止（`/interrupt`）。
 - **板端与桌面双向兼容**：自动识别 Jetson Orin 统一内存（`/proc/meminfo`）与桌面独显（NVML / Windows `psapi`），支持板端安全内存阈值保护（`LOCALDRAW_MIN_FREE_GIB`）和按内存自动切换分块 VAE（`LOCALDRAW_VAE_MODE=auto|full|tiled`）。
 - **自定义算子与采样加速**：
-  - `core/tcx/`：面向 SM87（Orin）与 SM89（Ada）的 NVRTC INT8 ConvRot 旋转量化与 TensorCore `mma.sync` GEMM 算子，自动按 GPU 算力启用并在不满足条件时安全回退到 FP16 路径（可通过 `LOCALDRAW_TCX_DISABLE=1` 禁用）。
+  - `core/tcx/`：面向 SM87（Orin）与 SM89（Ada）的 INT8 ConvRot 旋转量化与 TensorCore `mma.sync` GEMM 算子，**已内置离线预编译的 `.cubin` 二进制（`core/tcx/cubins/`，CUDA 11.8 ABI，零 register spill，兼容 JetPack 6 / CUDA 12.x / 13.x 驱动）**，部署到板端直接加载无需二次编译或安装 NVRTC；源码校验不一致时自动回退 NVRTC 或 FP16 路径（`LOCALDRAW_TCX_DISABLE=1` 可关闭，`LOCALDRAW_TCX_JIT=1` 可强制实时编译）。
   - `core/spectrum28.py`：面向 28 步 Euler 采样的 Chebyshev + 线性混合隐藏态预测器（`safe` / `speed` 两档），同时支持 MOSS SFT（2B）与 Anima。
   - `core/moss_adapter.py`：内置 MOSS Mini 逐 token 线性投影适配器，无需额外安装 ComfyUI 自定义节点即可使用 Qwen3.5 0.8B / 2B 轻量编码器。
 - **内置轻量离线绘图页面**：`web/` 为纯原生 HTML/CSS/JS，无外部字体或 CDN，支持浅/深色切换、实时步骤进度条、画幅预设、种子锁定、参数复用与浏览器本地 IndexedDB 会话作品记录。
@@ -81,7 +81,7 @@ localdraw-orin/
 │   ├── spectrum28.py      # 28 步 Chebyshev + 线性隐藏态预测器
 │   ├── memory.py          # 跨平台内存与显存遥测（Orin 统一内存 / Linux / Windows）
 │   ├── settings.py        # 路径探测、配置加载与请求参数校验
-│   └── tcx/               # SM87 / SM89 INT8 ConvRot NVRTC CUDA 算子包
+│   └── tcx/               # SM87 / SM89 INT8 ConvRot CUDA 算子源码与预编译 cubins/
 ├── web/                   # 简易离线绘图页面（纯 HTML/CSS/JS）
 ├── deploy/
 │   ├── start-board.sh     # Linux / Orin 板端启动脚本
@@ -145,7 +145,8 @@ deploy\start-win.cmd --host 127.0.0.1 --port 18257
 | `LOCALDRAW_MIN_FREE_GIB` | `min_free_gib` | 内存保护下限 GiB（`0` 为仅监控，板端建议 `2.2`） |
 | `LOCALDRAW_API_KEY` | `api_key` | 可选访问密钥（校验 `X-LocalDraw-Key` 或 `Authorization: Bearer`） |
 | `LOCALDRAW_ALLOW_IPS` | `allow_ips` | 可选逗号分隔的局域网来源 IP 白名单 |
-| `LOCALDRAW_TCX_DISABLE` | — | 设为 `1` 时禁用自定义 NVRTC 算子，走标准 FP16/CK 路径 |
+| `LOCALDRAW_TCX_DISABLE` | — | 设为 `1` 时禁用自定义算子，走标准 FP16/CK 路径 |
+| `LOCALDRAW_TCX_JIT` | — | 设为 `1` 时忽略预编译 `.cubin`，强制通过 NVRTC 实时编译（修改 `.cu` 后也可用 `python -B core/tcx/precompile.py` 重新打包） |
 
 ## HTTP API
 

@@ -13,6 +13,7 @@ import sys
 from .targets import TABLE, CASES, MENUS, family, precision
 
 HERE = Path(__file__).resolve().parent
+CUBIN_DIR = HERE / 'cubins'
 DLL_DIRS = []
 P = c.c_void_p
 CFLAGS = {87: ('--gpu-architecture=sm_87', '--std=c++17'), 89: ('--gpu-architecture=sm_89', '--std=c++17')}
@@ -87,6 +88,38 @@ def unit(arch, key, k=0, dtype='fp'):
         src = {'ref': 'reference/fused.cu', 'prev': 'kernels/gemm.cu', 'new': 'kernels89/mm.cu'}[t.origin]
         opts += t.macros(k, dtype)
     return (HERE / src).read_text(encoding='utf8'), opts
+
+
+def _source_digest(src, opts):
+    h = hashlib.sha256()
+    h.update(src.replace('\r\n', '\n').encode('utf-8'))
+    h.update(b'\0')
+    h.update(json.dumps(list(opts)).encode('utf-8'))
+    return h.hexdigest()
+
+
+def load_prebuilt(arch, key, k=0, dtype='fp'):
+    """Load precompiled SM87/SM89 CUBIN directly without NVRTC when hashes match."""
+    if os.getenv('LOCALDRAW_TCX_JIT') == '1':
+        return None
+    manifest_path = CUBIN_DIR / 'manifest.json'
+    if not manifest_path.is_file():
+        return None
+    tag = f'sm{arch}_{key}_{dtype}_{k}'
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        entry = manifest.get('tcx', {}).get(tag)
+        if not entry:
+            return None
+        src, opts = unit(arch, key, k, dtype)
+        if entry.get('source_sha256') != _source_digest(src, opts):
+            return None
+        raw = (CUBIN_DIR / entry['file']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != entry.get('cubin_sha256'):
+            return None
+        return raw
+    except (OSError, ValueError, KeyError):
+        return None
 
 
 def compile_one(arch, key, k=0, dtype='fp', verbose=False):
